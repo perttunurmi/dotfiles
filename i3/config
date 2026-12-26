@@ -1,7 +1,7 @@
 set $mod Mod4
 
 set $TERMINAL alacritty
-set $LOCKER i3lock 10 20
+set $LOCKER i3lock 20 20
 set $FILEMANAGER nautilus
 
 bindsym $mod+Mod1+l exec $LOCKER
@@ -146,7 +146,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 bar {
-        position top
+        position bottom
         status_command i3status
 }
 
@@ -162,7 +162,7 @@ gaps inner 2
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
-# smart_gaps on
+smart_gaps on
 
 for_window [all] border normal
 for_window [all] title_window_icon yes
@@ -198,7 +198,7 @@ exec_always --no-startup-id xset r rate 250 30 &
 
 exec --no-startup-id dex --autostart --environment i3
 exec xss-lock -- $LOCKER
-exec --no-startup-id picom --backend glx --daemon --no-vsync &
+exec --no-startup-id picom --backend glx --no-vsync --realtime --daemon
 exec --no-startup-id eval $(gnome-keyring-daemon --start --components=secrets)
 exec --no-startup-id nm-applet &
 exec --no-startup-id copyq --start-server &
